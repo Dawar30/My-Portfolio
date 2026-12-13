@@ -9,7 +9,7 @@ import { fadeUp, staggerContainer, viewportOnce } from '../utils/motion'
 const contactCards = [
   { icon: Mail, label: 'Email', value: personalInfo.email, href: socials.email },
   { icon: MapPin, label: 'Location', value: personalInfo.location, href: null },
-  { icon: Linkedin, label: 'LinkedIn', value: 'Dawar Abbas', href: socials.linkedin },
+  { icon: Linkedin, label: 'LinkedIn', value: personalInfo.name, href: socials.linkedin },
   { icon: Github, label: 'GitHub', value: '@Dawar30', href: socials.github },
 ]
 

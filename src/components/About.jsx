@@ -96,7 +96,19 @@ export default function About() {
                 <ul className="space-y-1">
                   {certifications.map((c) => (
                     <li key={c.name} className="text-sm text-slate-300">
-                      {c.name}
+                      {c.url ? (
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="transition-colors hover:text-accent-light"
+                        >
+                          {c.name}
+                        </a>
+                      ) : (
+                        c.name
+                      )}
+                      <span className="block text-xs text-slate-500">{c.issuer}</span>
                     </li>
                   ))}
                 </ul>

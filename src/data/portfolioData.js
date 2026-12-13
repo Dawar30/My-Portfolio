@@ -6,14 +6,13 @@
  *  To customise the portfolio, edit the values below — no component changes
  *  are required.
  *
- *  Data sourced from Dawar Abbas' CV. Sections marked  // TODO: replace
- *  are sensible placeholders you can swap for real content later
- *  (e.g. real GitHub repositories, project screenshots and live demo links).
+ *  Portfolio content includes details from Dawar's CV and public GitHub
+ *  profile and repositories.
  * ============================================================================
  */
 
 export const personalInfo = {
-  name: 'Dawar Abbas',
+  name: 'Dawar Abbas Toor',
   firstName: 'Dawar',
   // Rotating titles used by the Hero typing animation.
   roles: ['Full Stack Developer', 'Backend Developer', 'Node.js Engineer', 'Problem Solver'],
@@ -36,7 +35,6 @@ export const personalInfo = {
 export const socials = {
   github: 'https://github.com/Dawar30',
   linkedin: 'https://www.linkedin.com/in/dawar-abbas-252311331/',
-  twitter: 'https://x.com/', // TODO: replace with your real X/Twitter handle
   email: 'mailto:dawartoor30@gmail.com',
 }
 
@@ -45,9 +43,9 @@ export const socials = {
  * `value` is animated with react-countup.
  */
 export const stats = [
-  { label: 'Months at Burak Tec', value: 9, suffix: '+' },
+  { label: 'Months at Burak Tec', value: 13, suffix: '+' },
   { label: 'Core Technologies', value: 12, suffix: '+' },
-  { label: 'APIs & Services Built', value: 10, suffix: '+' }, // TODO: adjust to your real number
+  { label: 'Public GitHub Repositories', value: 25, suffix: '+' },
   { label: 'Based in', value: 0, display: 'Faisalabad, PK' },
 ]
 
@@ -89,6 +87,15 @@ export const skills = [
       { name: 'HTML & CSS', icon: '📄' },
     ],
   },
+  // {
+  //   category: 'Mobile',
+  //   accent: 'from-cyan-400/20 to-cyan-500/5',
+  //   items: [
+  //     { name: 'Flutter', icon: '🦋' },
+  //     { name: 'Dart', icon: '🎯' },
+  //     { name: 'Firebase', icon: '🔥' },
+  //   ],
+  // },
   {
     category: 'DevOps & Cloud',
     accent: 'from-orange-400/20 to-orange-500/5',
@@ -112,88 +119,83 @@ export const skills = [
 ]
 
 /**
- * Featured projects.
- * NOTE: These are representative backend projects that reflect Dawar's
- * stack. Swap the titles, descriptions, `github`, `demo` and `image`
- * values for your real repositories — the layout adapts automatically.
+ * Featured projects from Dawar's public GitHub repositories.
  * `image` may be null to render a generated gradient cover.
  */
 export const projects = [
   {
-    slug: 'scalable-rest-api',
-    title: 'Scalable REST API Service',
-    tagline: 'Production-grade Node.js API with layered architecture.',
+    slug: 'panda-chat',
+    title: 'Panda Chat',
+    tagline: 'Real-time messaging backend with MongoDB, Socket.IO, and Redis.',
     description:
-      'A modular REST API built with Node.js and Express, featuring JWT authentication, role-based access control, request validation and a clean service/repository architecture backed by PostgreSQL and Prisma.',
-    tech: ['Node.js', 'Express', 'PostgreSQL', 'Prisma', 'JWT'],
-    github: 'https://github.com/Dawar30',
+      'A Node.js and Express backend for messaging, with JWT authentication, MongoDB persistence, Socket.IO notifications, Redis-backed caching, and Cloudinary file uploads.',
+    tech: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'Socket.IO', 'Redis', 'JWT', 'Cloudinary'],
+    github: 'https://github.com/Dawar30/Panda-Chat',
     demo: null,
     featured: true,
     image: null,
     overview:
-      'A backend service designed as a reference implementation for scalable API architecture — the kind of foundation a growing product can build on without rewrites.',
+      'A messaging backend repository with API routes for users, contacts, conversations, groups, and messages.',
     problem:
-      'Early-stage APIs often mix routing, business logic and data access in a single layer, which becomes unmaintainable as the surface area grows.',
+      'Messaging applications need to persist conversations and messages while supporting authenticated users, attachments, and timely notifications.',
     solution:
-      'Introduced a clear separation of concerns (controllers → services → repositories), centralized error handling, input validation middleware and typed data access via Prisma.',
+      'The project combines Express controllers and Mongoose models with Socket.IO notifications, Cloudinary uploads, and Redis caching.',
     architecture:
-      'Express router layer delegates to services; services orchestrate business rules and call Prisma-backed repositories. Redis caches hot reads. Auth is handled by stateless JWTs with refresh tokens.',
+      'Express routes delegate to controllers, Mongoose models persist data in MongoDB, Socket.IO handles real-time events, and Redis supports caching and the Socket.IO adapter.',
     challenges: [
-      'Designing a caching strategy that stays correct under concurrent writes.',
-      'Keeping the auth flow secure while remaining stateless and horizontally scalable.',
+      'Message reads use pagination with a maximum page size.',
+      'Message creation and deletion invalidate related cached message data.',
     ],
     lessons: [
-      'A thin, well-defined layer boundary pays for itself the moment requirements change.',
-      'Caching is a correctness problem before it is a performance one.',
+      'The repository includes Redis-backed cache helpers and message cache invalidation.',
+      'Real-time notifications are integrated with message creation.',
     ],
-    improvements: ['Add rate limiting per API key', 'Introduce OpenAPI docs generation'],
-    results: ['~40% faster reads after adding Redis caching', 'Consistent < 100ms p95 on core endpoints'],
+    improvements: ['Add automated tests for message and upload flows', 'Document environment setup and deployment'],
+    results: ['Includes APIs for users, contacts, conversations, groups, and messages', 'Supports file uploads and real-time message notifications'],
   },
   {
-    slug: 'realtime-cache-layer',
-    title: 'Redis Caching & Session Layer',
-    tagline: 'High-performance caching layer for read-heavy workloads.',
+    slug: 'devops-project',
+    title: 'Markdown-to-HTML Course Pipeline',
+    tagline: 'Build and serve HTML pages generated from Markdown course content.',
     description:
-      'A reusable caching and session-management module using Redis, with cache-aside patterns, TTL strategies and automatic invalidation hooks to accelerate read-heavy Node.js services.',
-    tech: ['Node.js', 'Redis', 'Express', 'TypeScript'],
-    github: 'https://github.com/Dawar30',
+      'A Node.js tool that renders course Markdown sources into HTML, with YAML configuration, a local server, and automated tests for its build and rendering workflows.',
+    tech: ['Node.js', 'JavaScript', 'Markdown-It', 'YAML', 'Node.js Test Runner'],
+    github: 'https://github.com/Dawar30/Devops-Project',
     demo: null,
     featured: true,
     image: null,
     overview:
-      'A drop-in caching layer that sits between the application and the database to dramatically cut response times for frequently requested data.',
-    problem: 'Repeated identical database queries were driving up latency and load.',
-    solution:
-      'Implemented a cache-aside strategy with configurable TTLs and event-driven invalidation so cached data never goes stale silently.',
+      'A course-content pipeline that turns Markdown source files into HTML pages.',
+    problem: 'Course materials authored in Markdown need to be rendered into pages that can be served and viewed.',
+    solution: 'The project provides a build tool, configuration handling, duplicate checks, and a local server for the generated pages.',
     architecture:
-      'A middleware wraps read handlers, checking Redis before hitting PostgreSQL and writing results back on miss. Write paths publish invalidation events.',
-    challenges: ['Avoiding stale reads after writes', 'Choosing sensible TTLs per resource type'],
-    lessons: ['Cache invalidation strategy must be designed with the data model, not bolted on.'],
-    improvements: ['Add cache warming on deploy', 'Expose cache-hit metrics'],
-    results: ['Significant reduction in average query latency', 'Lower database CPU under peak load'],
+      'Node.js build and server utilities use Markdown-It for rendering and js-yaml for configuration. Node’s test runner covers build, configuration, duplicate detection, rendering, and server behavior.',
+    challenges: ['The test suite includes configuration and duplicate-source checks.', 'The pipeline has separate build, rendering, and serving utilities.'],
+    lessons: ['Automated tests cover the generated content and server workflows.', 'Markdown rendering and YAML configuration are handled by dedicated dependencies.'],
+    improvements: ['Add a published live demo', 'Document example course input and generated output'],
+    results: ['Builds HTML pages from Markdown sources', 'Includes tests for build, configuration, duplicate detection, rendering, and serving'],
   },
   {
-    slug: 'supabase-backend',
-    title: 'Supabase-Powered App Backend',
-    tagline: 'Rapid full-stack backend with Supabase & Postgres.',
+    slug: 'doctor-appointment-app',
+    title: 'Doctor Appointment App',
+    tagline: 'Flutter app for finding doctors and booking appointments.',
     description:
-      'A full-stack application backend using Supabase for authentication, storage and a PostgreSQL database, with row-level security policies and a React frontend consuming the generated APIs.',
-    tech: ['Supabase', 'PostgreSQL', 'React', 'Tailwind CSS'],
-    github: 'https://github.com/Dawar30',
+      'A Flutter mobile app with patient sign-in, doctor listings and profiles, appointment booking, a user profile, and a doctor dashboard, using Firebase Authentication and Cloud Firestore.',
+    tech: ['Flutter', 'Dart', 'Firebase', 'Firebase Authentication', 'Cloud Firestore'],
+    github: 'https://github.com/Dawar30/on-demad-doctor-appointment-app',
     demo: null,
     featured: true,
     image: null,
     overview:
-      'An end-to-end application demonstrating how to move fast with Supabase without compromising on security.',
-    problem: 'Building auth, storage and a database from scratch slows down early product iteration.',
-    solution:
-      'Leveraged Supabase for managed auth and Postgres, then enforced data access with row-level security policies rather than trusting the client.',
+      'A Flutter application for booking appointments with doctors remotely.',
+    problem: 'Patients need to browse available doctors and book appointments from the app.',
+    solution: 'The repository includes patient-facing doctor and appointment screens, authentication, user profiles, and a doctor dashboard.',
     architecture:
-      'React frontend talks to Supabase client SDK; RLS policies enforce per-user access at the database layer; storage buckets handle file uploads.',
-    challenges: ['Writing correct RLS policies', 'Modelling relational data for a real feature set'],
-    lessons: ['Pushing authorization into the database removes an entire class of bugs.'],
-    improvements: ['Add edge functions for server-side logic', 'Automated policy tests'],
-    results: ['Shipped a working full-stack MVP in days, not weeks'],
+      'The Flutter app uses Firebase Core, Firebase Authentication, and Cloud Firestore.',
+    challenges: ['The app includes separate patient booking and doctor dashboard screens.', 'Authentication and profile flows are represented in the app features.'],
+    lessons: ['The project brings its booking experience and Firebase services together in a Flutter app.'],
+    improvements: ['Add screenshots and setup instructions to the repository', 'Publish a demo build'],
+    results: ['Includes doctor discovery, doctor profiles, appointment booking, and user profile screens', 'Includes a doctor dashboard and Firebase-backed app dependencies'],
   },
 ]
 
@@ -237,8 +239,21 @@ export const education = [
 export const certifications = [
   {
     name: 'Introduction to DevOps',
-    issuer: 'Professional Certification',
+    issuer: 'IBM',
     icon: '♾️',
+    url: 'https://coursera.org/share/91c720e632f2ef16df5d5ac75c55c2bf',
+  },
+  {
+    name: 'Introduction to Cloud Computing',
+    issuer: 'IBM',
+    icon: '☁️',
+    url: 'https://coursera.org/share/c3d4881a36ac2d25446354f33f8e2086',
+  },
+  {
+    name: 'Introduction to Agile Development and Scrum',
+    issuer: 'IBM',
+    icon: '🔄',
+    url: 'https://coursera.org/share/cf1fae709f2b3e33bd7ef81e869bf368',
   },
 ]
 

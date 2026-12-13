@@ -12,7 +12,7 @@ export default function Projects() {
         <SectionHeading
           eyebrow="Featured Work"
           title="Projects"
-          subtitle="A selection of backend & full-stack projects. Swap these for your own repositories anytime — the layout adapts automatically."
+          subtitle="A selection of projects from my GitHub, spanning APIs, developer tools, and mobile development."
         />
 
         <motion.div

@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Github, Linkedin, Twitter, Mail, ArrowUp } from 'lucide-react'
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react'
 import { personalInfo, socials, navLinks } from '../data/portfolioData'
 
 const socialItems = [
   { icon: Github, href: socials.github, label: 'GitHub' },
   { icon: Linkedin, href: socials.linkedin, label: 'LinkedIn' },
-  { icon: Twitter, href: socials.twitter, label: 'X (Twitter)' },
   { icon: Mail, href: socials.email, label: 'Email' },
 ]
 

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Twitter, Mail, ArrowRight, Download } from 'lucide-react'
+import { Github, Linkedin, Mail, ArrowRight, Download } from 'lucide-react'
 import { personalInfo, socials } from '../data/portfolioData'
 import Avatar from './UI/Avatar'
 import { fadeUp, staggerContainer } from '../utils/motion'
@@ -41,7 +41,6 @@ function useTypewriter(words, typeSpeed = 90, deleteSpeed = 45, pause = 1600) {
 const socialItems = [
   { icon: Github, href: socials.github, label: 'GitHub' },
   { icon: Linkedin, href: socials.linkedin, label: 'LinkedIn' },
-  { icon: Twitter, href: socials.twitter, label: 'X (Twitter)' },
   { icon: Mail, href: socials.email, label: 'Email' },
 ]
 
